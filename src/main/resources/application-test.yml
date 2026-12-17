@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:17:///enterprise_learning
+    username: test
+    password: test
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost/dummy
+      client:
+        registration:
+          partner-gateway:
+            authorization-grant-type: client_credentials
+            client-id: test-client
+            client-secret: test-secret
+            provider: partner-gateway-provider
+        provider:
+          partner-gateway-provider:
+            token-uri: http://localhost:8099/oauth/token
+
+integration:
+  partner-gateway:
+    base-url: http://localhost:8099
+    connect-timeout-seconds: 2
+    read-timeout-seconds: 2
+    registration-id: partner-gateway
+
+features:
+  application-submission-enabled: true
+  notifications-enabled: true
+  partner-external-sync-enabled: true
+

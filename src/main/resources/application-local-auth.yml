@@ -1,0 +1,37 @@
+local-auth:
+  jwt-secret: ${LOCAL_AUTH_JWT_SECRET:}
+  issuer: ${LOCAL_AUTH_ISSUER:https://enterprise-learning.local}
+  access-ttl: ${LOCAL_AUTH_ACCESS_TTL:15m}
+  refresh-ttl: ${LOCAL_AUTH_REFRESH_TTL:7d}
+  setup-token-ttl: ${LOCAL_AUTH_SETUP_TOKEN_TTL:30m}
+  max-failed-attempts: ${LOCAL_AUTH_MAX_FAILED_ATTEMPTS:5}
+  lock-time: ${LOCAL_AUTH_LOCK_TIME:15m}
+  bootstrap-username: ${LOCAL_AUTH_BOOTSTRAP_USERNAME:}
+  bootstrap-password: ${LOCAL_AUTH_BOOTSTRAP_PASSWORD:}
+  reset-page-url: ${LOCAL_AUTH_RESET_PAGE_URL:http://localhost:3000/set-password}
+  mail-from: ${LOCAL_AUTH_MAIL_FROM:no-reply@example.local}
+  okta-issuer: ${LOCAL_AUTH_OKTA_ISSUER:}
+  okta-audience: ${LOCAL_AUTH_OKTA_AUDIENCE:}
+  okta-client-id: ${LOCAL_AUTH_OKTA_CLIENT_ID:}
+  # Optional: map exact group names from your trusted Okta server to roles, e.g.
+  # okta-group-roles:
+  #   opc-hub-admins: ROLE_GLOBAL_ADMIN
+
+management:
+  health:
+    mail:
+      # No local SMTP server by default; avoids "Mail health check failed" warnings.
+      enabled: ${MAIL_HEALTH_ENABLED:false}
+
+spring:
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000

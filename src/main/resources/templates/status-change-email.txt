@@ -1,0 +1,3 @@
+Application {{reference}} has changed to status {{status}}.
+Reason: {{reason}}
+

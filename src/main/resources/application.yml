@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: enterprise-springboot-learning
+  datasource:
+    url: jdbc:postgresql://localhost:5433/enterprise_learning
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000/realms/dev
+      client:
+        registration:
+          partner-gateway:
+            authorization-grant-type: client_credentials
+            client-id: enterprise-learning-client
+            client-secret: enterprise-learning-secret
+            provider: partner-gateway-provider
+        provider:
+          partner-gateway-provider:
+            token-uri: http://localhost:8099/oauth/token
+
+springdoc:
+  show-actuator: false
+  packages-to-scan: com.example.enterpriselearning.web
+  paths-to-match: /api/v1/**,/api/opchub/auth/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+integration:
+  partner-gateway:
+    base-url: http://localhost:8099
+    connect-timeout-seconds: 3
+    read-timeout-seconds: 5
+    registration-id: partner-gateway
+
+features:
+  application-submission-enabled: true
+  notifications-enabled: true
+  partner-external-sync-enabled: true
+
+resilience4j:
+  retry:
+    instances:
+      partner-gateway:
+        max-attempts: 3
+        wait-duration: 250ms
+      notifications:
+        max-attempts: 2
+        wait-duration: 200ms
+  circuitbreaker:
+    instances:
+      partner-gateway:
+        minimum-number-of-calls: 5
+        sliding-window-size: 10
+        permitted-number-of-calls-in-half-open-state: 2
+        wait-duration-in-open-state: 10s
+        failure-rate-threshold: 50
+  timelimiter:
+    instances:
+      partner-gateway:
+        timeout-duration: 2s
+
+logging:
+  pattern:
+    level: "%5p [corr:%X{correlationId}]"
+
